@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import pandas as pd
+from datetime import datetime
 import uuid, time, os, re, requests
 from typing import Dict, List
 from bs4 import BeautifulSoup
@@ -222,6 +223,7 @@ def buscar(
     HISTORY.append({
         "asesor": user["asesor"],
         "timestamp": time.time(),
+        "fecha": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "nombre": q_nombre,
         "dpi": q_dpi,
         "nit": q_nit,
